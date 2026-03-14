@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_reclamation_agent_clientele,crm.lead.agent.clientele,crm.model_crm_lead,group_agent_clientele,1,1,1,0
+access_reclamation_agent_commercial,crm.lead.agent.commercial,crm.model_crm_lead,group_agent_commercial,1,0,0,0
+access_reclamation_responsable,crm.lead.responsable,crm.model_crm_lead,group_responsable,1,1,1,1
+access_reclamation_comptable,crm.lead.comptable,crm.model_crm_lead,group_comptable,1,1,0,0
+access_reclamation_admin,crm.lead.admin,crm.model_crm_lead,base.group_system,1,1,1,1
+access_commission_agent_clientele,almiyah.commission.agent.clientele,model_almiyah_commission,group_agent_clientele,1,0,0,0
+access_commission_agent_commercial,almiyah.commission.agent.commercial,model_almiyah_commission,group_agent_commercial,1,0,0,0
+access_commission_responsable,almiyah.commission.responsable,model_almiyah_commission,group_responsable,1,1,1,1
+access_commission_comptable,almiyah.commission.comptable,model_almiyah_commission,group_comptable,1,0,0,0
+access_commission_admin,almiyah.commission.admin,model_almiyah_commission,base.group_system,1,1,1,1
+access_pv_reunion_agent_commercial,almiyah.pv.reunion.agent.commercial,model_almiyah_pv_reunion,group_agent_commercial,1,1,1,0
+access_pv_reunion_responsable,almiyah.pv.reunion.responsable,model_almiyah_pv_reunion,group_responsable,1,1,1,1
+access_pv_reunion_comptable,almiyah.pv.reunion.comptable,model_almiyah_pv_reunion,group_comptable,1,1,0,0
+access_pv_reunion_admin,almiyah.pv.reunion.admin,model_almiyah_pv_reunion,base.group_system,1,1,1,1

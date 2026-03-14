@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========== SECURITY GROUPS ========== -->
+    
+    <record id="module_category_reclamations" model="ir.module.category">
+        <field name="name">Réclamations</field>
+        <field name="description">Gestion des réclamations clients</field>
+        <field name="sequence">10</field>
+    </record>
+    
+    <record id="group_agent_clientele" model="res.groups">
+        <field name="name">Agent Clientèle</field>
+        <field name="category_id" ref="module_category_reclamations"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Peut créer et gérer ses propres réclamations</field>
+    </record>
+    
+    <record id="group_agent_commercial" model="res.groups">
+        <field name="name">Agent Commercial</field>
+        <field name="category_id" ref="module_category_reclamations"/>
+        <field name="implied_ids" eval="[(4, ref('group_agent_clientele'))]"/>
+        <field name="comment">Peut voir les réclamations en cours où il est membre de la commission</field>
+    </record>
+    
+    <record id="group_responsable" model="res.groups">
+        <field name="name">Responsable</field>
+        <field name="category_id" ref="module_category_reclamations"/>
+        <field name="implied_ids" eval="[(4, ref('group_agent_commercial'))]"/>
+        <field name="comment">Peut gérer les réclamations nouvelles de son agence</field>
+    </record>
+    
+    <record id="group_comptable" model="res.groups">
+        <field name="name">Comptable</field>
+        <field name="category_id" ref="module_category_reclamations"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Peut valider les réclamations en attente de validation</field>
+    </record>
+    
+</odoo>

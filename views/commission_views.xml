@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue List des Commissions -->
+    <record id="view_commission_tree" model="ir.ui.view">
+        <field name="name">almiyah.commission.tree</field>
+        <field name="model">almiyah.commission</field>
+        <field name="arch" type="xml">
+            <list string="Commissions">
+                <field name="name"/>
+                <field name="type_commission"/>
+                <field name="agence_id"/>
+                <field name="responsable_id"/>
+                <field name="nb_membres"/>
+                <field name="date_creation"/>
+                <field name="state" decoration-info="state == 'brouillon'" 
+                       decoration-success="state == 'active'" 
+                       decoration-muted="state == 'archive'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vue Form des Commissions -->
+    <record id="view_commission_form" model="ir.ui.view">
+        <field name="name">almiyah.commission.form</field>
+        <field name="model">almiyah.commission</field>
+        <field name="arch" type="xml">
+            <form string="Commission">
+                <header>
+                    <button name="action_activer" string="Activer" 
+                            type="object" class="oe_highlight"
+                            invisible="state != 'brouillon'"/>
+                    <button name="action_archiver" string="Archiver" 
+                            type="object" 
+                            invisible="state != 'active'"/>
+                    <button name="action_brouillon" string="Remettre en brouillon" 
+                            type="object" 
+                            invisible="state == 'brouillon'"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="brouillon,active,archive"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" 
+                                class="oe_stat_button" icon="fa-archive">
+                            <field name="active" widget="boolean_button" 
+                                   options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nom de la commission..."/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="type_commission"/>
+                            <field name="agence_id"/>
+                            <field name="responsable_id"/>
+                        </group>
+                        <group>
+                            <field name="date_creation"/>
+                            <field name="nb_membres"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Membres" name="membres">
+                            <field name="membre_ids" widget="many2many">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="job_id"/>
+                                    <field name="department_id"/>
+                                    <field name="work_phone"/>
+                                    <field name="work_email"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Notes supplémentaires..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Kanban des Commissions -->
+    <record id="view_commission_kanban" model="ir.ui.view">
+        <field name="name">almiyah.commission.kanban</field>
+        <field name="model">almiyah.commission</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="type_commission"/>
+                <field name="agence_id"/>
+                <field name="nb_membres"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                                <span class="badge badge-pill" 
+                                      t-att-class="record.state.raw_value == 'active' ? 'badge-success' : record.state.raw_value == 'brouillon' ? 'badge-info' : 'badge-secondary'">
+                                    <field name="state"/>
+                                </span>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="type_commission"/> - <field name="agence_id"/>
+                                <br/>
+                                <i class="fa fa-users"/> <field name="nb_membres"/> membre(s)
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vue Search des Commissions -->
+    <record id="view_commission_search" model="ir.ui.view">
+        <field name="name">almiyah.commission.search</field>
+        <field name="model">almiyah.commission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="agence_id"/>
+                <field name="responsable_id"/>
+                <field name="type_commission"/>
+                
+                <filter string="Techniques" name="technique" 
+                        domain="[('type_commission', '=', 'technique')]"/>
+                <filter string="Commerciales" name="commercial" 
+                        domain="[('type_commission', '=', 'commercial')]"/>
+                
+                <separator/>
+                <filter string="Brouillon" name="brouillon" 
+                        domain="[('state', '=', 'brouillon')]"/>
+                <filter string="Active" name="active" 
+                        domain="[('state', '=', 'active')]"/>
+                <filter string="Archivée" name="archive" 
+                        domain="[('state', '=', 'archive')]"/>
+                
+                <separator/>
+                <filter string="Archivées" name="inactive" 
+                        domain="[('active', '=', False)]"/>
+                
+                <group expand="0" string="Regrouper par">
+                    <filter string="Agence" name="group_agence" 
+                            context="{'group_by': 'agence_id'}"/>
+                    <filter string="Type" name="group_type" 
+                            context="{'group_by': 'type_commission'}"/>
+                    <filter string="État" name="group_state" 
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Commissions -->
+    <record id="action_commission" model="ir.actions.act_window">
+        <field name="name">Commissions</field>
+        <field name="res_model">almiyah.commission</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle commission
+            </p>
+            <p>
+                Les commissions sont des équipes d'intervention constituées par le responsable
+                pour traiter les réclamations techniques ou commerciales.
+            </p>
+        </field>
+    </record>
+</odoo>

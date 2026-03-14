@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- ========== RECORD RULES POUR LES RÉCLAMATIONS ========== -->
+        
+        <!-- ✅ RÈGLE 1 : Agent clientèle - INCHANGÉE -->
+        <record id="reclamation_agent_clientele_rule" model="ir.rule">
+            <field name="name">Agent Clientèle: Propres réclamations</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_agent_clientele'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- ⭐ RÈGLE 2 : Agent commercial - MODIFIÉE -->
+        <!-- Voit uniquement les réclamations "en_cours" où il est membre de la commission -->
+        <record id="reclamation_agent_commercial_rule" model="ir.rule">
+            <field name="name">Agent Commercial: En cours + Commissions assignées</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="domain_force">[
+                ('reclamation_state', '=', 'en_cours'),
+                ('commission_id.membre_ids', 'in', [user.employee_id.id])
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_agent_commercial'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- ⭐ RÈGLE 3 : Responsable - MODIFIÉE -->
+        <!-- Voit uniquement les réclamations "nouvelle" de son agence -->
+        <record id="reclamation_responsable_rule" model="ir.rule">
+            <field name="name">Responsable: Réclamations nouvelles de son agence</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="domain_force">[
+                ('reclamation_state', '=', 'nouvelle'),
+                '|',
+                ('agence_id.manager_id', '=', user.employee_id.id),
+                ('user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_responsable'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <!-- ⭐ RÈGLE 4 : Comptable - NOUVELLE -->
+        <!-- Voit uniquement les réclamations "en_attente_validation" -->
+        <record id="reclamation_rule_comptable" model="ir.rule">
+            <field name="name">Comptable: Réclamations en attente validation</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="domain_force">[('reclamation_state', '=', 'en_attente_validation')]</field>
+            <field name="groups" eval="[(4, ref('group_comptable'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- ========== RECORD RULES POUR LES COMMISSIONS ========== -->
+        
+        <!-- ✅ Commission : Responsable - INCHANGÉE -->
+        <record id="commission_responsable_rule" model="ir.rule">
+            <field name="name">Responsable: Commissions de son agence</field>
+            <field name="model_id" ref="model_almiyah_commission"/>
+            <field name="domain_force">[
+                '|',
+                ('agence_id.manager_id', '=', user.employee_id.id),
+                ('responsable_id', '=', user.employee_id.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_responsable'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========== ACTIONS SPÉCIFIQUES PAR RÔLE ========== -->
+    
+    <!-- Action pour Agent Clientèle : Toutes ses réclamations -->
+    <record id="action_reclamations_agent_clientele" model="ir.actions.act_window">
+        <field name="name">Mes Réclamations</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form,calendar,graph,pivot,activity</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'group_by': 'reclamation_state',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle réclamation
+            </p>
+            <p>
+                Enregistrez les réclamations des citoyens et entreprises.<br/>
+                Le numéro de réclamation sera généré automatiquement.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action pour Responsable : Seulement les nouvelles -->
+    <record id="action_reclamations_responsable" model="ir.actions.act_window">
+        <field name="name">Nouvelles Réclamations</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form,calendar,graph,pivot,activity</field>
+        <field name="domain">[('reclamation_state', '=', 'nouvelle')]</field>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'default_reclamation_state': 'nouvelle',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune nouvelle réclamation
+            </p>
+            <p>
+                Les nouvelles réclamations apparaîtront ici.<br/>
+                Classifiez-les et affectez-leur une commission.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action pour Agent Commercial : En cours dans sa commission -->
+    <record id="action_reclamations_agent_commercial" model="ir.actions.act_window">
+        <field name="name">Réclamations en Cours</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">kanban,list,form,calendar,graph,pivot,activity</field>
+        <field name="domain">[
+            ('reclamation_state', '=', 'en_cours'),
+            ('commission_id.membre_ids.user_id', '=', uid)
+        ]</field>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'default_reclamation_state': 'en_cours',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune réclamation en cours
+            </p>
+            <p>
+                Les réclamations affectées à vos commissions apparaîtront ici.<br/>
+                Créez des PV de réunion pour les traiter.
+            </p>
+        </field>
+    </record>
+    
+    
+    <!-- ========== MENU PRINCIPAL ========== -->
+    <menuitem id="menu_reclamations_root"
+              name="Réclamations ALMiyah"
+              sequence="5"/>
+    
+    
+    <!-- ========== SOUS-MENUS PAR RÔLE ========== -->
+    
+    <!-- Menu pour Agent Clientèle -->
+    <menuitem id="menu_reclamations_agent_clientele"
+              name="Mes Réclamations"
+              parent="menu_reclamations_root"
+              action="action_reclamations_agent_clientele"
+              groups="almiyah_reclamations.group_agent_clientele"
+              sequence="10"/>
+    
+    <!-- Menu pour Responsable -->
+    <menuitem id="menu_reclamations_responsable"
+              name="Nouvelles Réclamations"
+              parent="menu_reclamations_root"
+              action="action_reclamations_responsable"
+              groups="almiyah_reclamations.group_responsable"
+              sequence="10"/>
+    
+    <!-- Menu pour Agent Commercial -->
+    <menuitem id="menu_reclamations_agent_commercial"
+              name="Réclamations en Cours"
+              parent="menu_reclamations_root"
+              action="action_reclamations_agent_commercial"
+              groups="almiyah_reclamations.group_agent_commercial"
+              sequence="10"/>
+    
+    
+    <!-- ========== MENUS COMMUNS ========== -->
+    
+    <!-- Commissions (Responsable uniquement) -->
+    <menuitem id="menu_commissions"
+              name="Commissions"
+              parent="menu_reclamations_root"
+              action="action_commission"
+              groups="almiyah_reclamations.group_responsable"
+              sequence="20"/>
+    
+    <!-- PV de Réunions (Agent Commercial, Responsable ET Comptable) -->
+    <menuitem id="menu_pv_reunions"
+              name="PV de Réunions"
+              parent="menu_reclamations_root"
+              action="action_pv_reunion"
+              groups="almiyah_reclamations.group_agent_commercial,almiyah_reclamations.group_responsable,almiyah_reclamations.group_comptable"
+              sequence="25"/>
+    
+    <!-- Gestion des Employés (Responsable uniquement) -->
+    <menuitem id="menu_employees_management"
+              name="Gestion des Employés"
+              parent="menu_reclamations_root"
+              action="hr.open_view_employee_list_my"
+              groups="almiyah_reclamations.group_responsable"
+              sequence="30"/>
+    
+    <!-- Configuration (Responsable uniquement) -->
+    <menuitem id="menu_almiyah_configuration"
+              name="Configuration"
+              parent="menu_reclamations_root"
+              groups="almiyah_reclamations.group_responsable"
+              sequence="100"/>
+    
+</odoo>

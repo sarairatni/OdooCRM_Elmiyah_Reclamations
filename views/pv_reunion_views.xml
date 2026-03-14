@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========== VUE LISTE ========== -->
+    <record id="view_pv_reunion_list" model="ir.ui.view">
+        <field name="name">almiyah.pv.reunion.list</field>
+        <field name="model">almiyah.pv.reunion</field>
+        <field name="arch" type="xml">
+            <list string="PV de Réunions">
+                <field name="name"/>
+                <field name="reclamation_numero"/>
+                <field name="commission_nom"/>
+                <field name="date_reunion"/>
+                <field name="type_decision" optional="show"/>
+                <field name="montant_decision" optional="show"/>
+                <field name="state" 
+                       decoration-info="state == 'brouillon'"
+                       decoration-success="state == 'valide'"
+                       decoration-muted="state == 'cloture'"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- ========== VUE FORMULAIRE ========== -->
+    <record id="view_pv_reunion_form" model="ir.ui.view">
+        <field name="name">almiyah.pv.reunion.form</field>
+        <field name="model">almiyah.pv.reunion</field>
+        <field name="arch" type="xml">
+            <form string="PV de Réunion">
+                <header>
+                    <button name="action_valider" 
+                            string="Valider le PV" 
+                            type="object" 
+                            class="btn-primary" 
+                            invisible="state != 'brouillon'"/>
+                    
+                    <button name="action_cloturer" 
+                            string="Clôturer" 
+                            type="object" 
+                            class="btn-primary" 
+                            invisible="state != 'valide'"/>
+                    
+                    <button name="action_brouillon" 
+                            string="Remettre en brouillon" 
+                            type="object" 
+                            invisible="state == 'brouillon'"/>
+                    
+                    <field name="state" widget="statusbar"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Informations Générales">
+                            <field name="reclamation_id" readonly="1"/>
+                            <field name="commission_id" readonly="1"/>
+                            <field name="date_reunion"/>
+                        </group>
+                        <group string="Récapitulatif">
+                            <field name="reclamation_numero" readonly="1"/>
+                            <field name="reclamation_objet" readonly="1"/>
+                            <field name="reclamant_nom" readonly="1"/>
+                            <field name="commission_responsable" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Informations Réclamation" name="reclamation_info">
+                            <group>
+                                <group string="Détails de la réclamation">
+                                    <field name="reclamation_objet" readonly="1"/>
+                                    <field name="reclamant_nom" readonly="1"/>
+                                    <field name="reclamation_numero" readonly="1"/>
+                                </group>
+                                
+                                <group string="Informations Contact">
+                                    <field name="reclamation_email" readonly="1"/>
+                                    <field name="reclamation_phone" readonly="1"/>
+                                    <field name="reclamation_commune" readonly="1"/>
+                                    <field name="reclamation_type" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Membres Présents" name="membres">
+                            <field name="membres_presents_ids" widget="many2many_tags"/>
+                        </page>
+                        
+                        <page string="Ordre du Jour" name="ordre_jour">
+                            <field name="ordre_du_jour" placeholder="Détaillez l'ordre du jour..." nolabel="1"/>
+                        </page>
+                        
+                        <page string="Notes de Réunion" name="notes">
+                            <field name="notes" placeholder="Prenez des notes..." nolabel="1" widget="html"/>
+                        </page>
+                        
+                        <!-- ⭐ PAGE DÉCISION MODIFIÉE -->
+                        <page string="Décision" name="decisions">
+                            <group>
+                                <group string="Décision Financière">
+                                    <field name="type_decision" 
+                                           widget="radio"
+                                           options="{'horizontal': false}"/>
+                                    
+                                    <field name="montant_decision" 
+                                           widget="monetary"
+                                           invisible="type_decision not in ['dedommagement', 'remboursement']"/>
+                                    
+                                    <field name="company_currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                            
+                            <separator string="Détails supplémentaires"/>
+                            <field name="decisions" 
+                                   placeholder="Ajoutez des détails sur la décision prise..." 
+                                   nolabel="1" 
+                                   widget="html"/>
+                        </page>
+                        
+                        <page string="Recommandations" name="recommandations">
+                            <field name="recommandations" placeholder="Ajoutez vos recommandations..." nolabel="1" widget="html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- ========== ACTION ========== -->
+    <record id="action_pv_reunion" model="ir.actions.act_window">
+        <field name="name">PV de Réunions</field>
+        <field name="res_model">almiyah.pv.reunion</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucun PV de réunion
+            </p>
+            <p>
+                Les PV sont créés depuis les réclamations affectées aux commissions.
+            </p>
+        </field>
+    </record>
+    
+</odoo>

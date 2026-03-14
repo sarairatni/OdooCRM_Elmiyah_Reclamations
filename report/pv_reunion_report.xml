@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="action_pv_reunion_report" model="ir.actions.report">
+        <field name="name">PV de Réunion</field>
+        <field name="model">almiyah.pv.reunion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">almiyah_reclamations.pv_reunion_document</field>
+        <field name="report_file">almiyah_reclamations.pv_reunion_document</field>
+        <field name="binding_model_id" ref="model_almiyah_pv_reunion"/>
+        <field name="binding_type">report</field>
+    </record>
+    
+</odoo>

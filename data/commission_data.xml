@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Départements (Agences) -->
+        <record id="dept_siege" model="hr.department">
+            <field name="name">Siège Central AlMiyah</field>
+        </record>
+
+        <record id="dept_agence_alger" model="hr.department">
+            <field name="name">Agence Alger Centre</field>
+            <field name="parent_id" ref="dept_siege"/>
+        </record>
+
+        <record id="dept_agence_oran" model="hr.department">
+            <field name="name">Agence Oran</field>
+            <field name="parent_id" ref="dept_siege"/>
+        </record>
+
+        <!-- Postes de travail -->
+        <record id="job_responsable" model="hr.job">
+            <field name="name">Responsable Agence</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+        </record>
+
+        <record id="job_technicien" model="hr.job">
+            <field name="name">Technicien</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+        </record>
+
+        <record id="job_commercial" model="hr.job">
+            <field name="name">Agent Commercial</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+        </record>
+
+        <record id="job_comptable" model="hr.job">
+            <field name="name">Comptable</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+        </record>
+
+        <!-- Employés -->
+        <record id="employee_responsable" model="hr.employee">
+            <field name="name">Ahmed Benali</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+            <field name="job_id" ref="job_responsable"/>
+            <field name="work_email">a.benali@almiyah.dz</field>
+            <field name="work_phone">+213 555 123 456</field>
+        </record>
+
+        <record id="employee_technicien1" model="hr.employee">
+            <field name="name">Karim Hamidi</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+            <field name="job_id" ref="job_technicien"/>
+            <field name="work_email">k.hamidi@almiyah.dz</field>
+            <field name="work_phone">+213 555 234 567</field>
+        </record>
+
+        <record id="employee_technicien2" model="hr.employee">
+            <field name="name">Yacine Messaoudi</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+            <field name="job_id" ref="job_technicien"/>
+            <field name="work_email">y.messaoudi@almiyah.dz</field>
+            <field name="work_phone">+213 555 345 678</field>
+        </record>
+
+        <record id="employee_commercial1" model="hr.employee">
+            <field name="name">Fatima Bouzid</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+            <field name="job_id" ref="job_commercial"/>
+            <field name="work_email">f.bouzid@almiyah.dz</field>
+            <field name="work_phone">+213 555 456 789</field>
+        </record>
+
+        <record id="employee_commercial2" model="hr.employee">
+            <field name="name">Nabil Cherif</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+            <field name="job_id" ref="job_commercial"/>
+            <field name="work_email">n.cherif@almiyah.dz</field>
+            <field name="work_phone">+213 555 567 890</field>
+        </record>
+
+        <record id="employee_comptable" model="hr.employee">
+            <field name="name">Sara Boudiaf</field>
+            <field name="department_id" ref="dept_agence_alger"/>
+            <field name="job_id" ref="job_comptable"/>
+            <field name="work_email">s.boudiaf@almiyah.dz</field>
+            <field name="work_phone">+213 555 678 901</field>
+        </record>
+
+        <!-- Commissions de démonstration -->
+        <record id="commission_technique_1" model="almiyah.commission">
+            <field name="name">Équipe Technique Nord</field>
+            <field name="type_commission">technique</field>
+            <field name="agence_id" ref="dept_agence_alger"/>
+            <field name="responsable_id" ref="employee_responsable"/>
+            <field name="membre_ids" eval="[(6, 0, [ref('employee_technicien1'), ref('employee_technicien2')])]"/>
+            <field name="state">active</field>
+            <field name="date_creation" eval="(DateTime.now() - timedelta(days=30)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <record id="commission_commercial_1" model="almiyah.commission">
+            <field name="name">Commission Redressement Factures</field>
+            <field name="type_commission">commercial</field>
+            <field name="agence_id" ref="dept_agence_alger"/>
+            <field name="responsable_id" ref="employee_responsable"/>
+            <field name="membre_ids" eval="[(6, 0, [ref('employee_commercial1'), ref('employee_commercial2'), ref('employee_comptable')])]"/>
+            <field name="state">active</field>
+            <field name="date_creation" eval="(DateTime.now() - timedelta(days=25)).strftime('%Y-%m-%d')"/>
+        </record>
+    </data>
+</odoo>

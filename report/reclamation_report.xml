@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========== RAPPORT : ACCUSÉ DE RÉCEPTION ========== -->
+    <record id="action_reclamation_accuse_report" model="ir.actions.report">
+        <field name="name">Accusé de réception</field>
+        <field name="model">crm.lead</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">almiyah_reclamations.accuse_reception</field>
+        <field name="report_file">almiyah_reclamations.accuse_reception</field>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+    
+</odoo>

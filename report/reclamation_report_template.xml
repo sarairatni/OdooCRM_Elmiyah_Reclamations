@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ========== TEMPLATE ACCUSÉ DE RÉCEPTION ========== -->
+    <template id="accuse_reception">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        
+                        <!-- ===== EN-TÊTE DU DOCUMENT ===== -->
+                        <div class="text-center" style="margin-bottom: 40px; border-bottom: 3px solid #007bff; padding-bottom: 20px;">
+                            <h1 style="color: #007bff; font-weight: bold; margin-bottom: 10px;">
+                                ACCUSÉ DE RÉCEPTION
+                            </h1>
+                            <h3 style="color: #6c757d; font-style: italic;">
+                                Réclamation enregistrée
+                            </h3>
+                        </div>
+                        
+                        <!-- ===== INFORMATIONS PRINCIPALES ===== -->
+                        <div class="row" style="margin-bottom: 30px;">
+                            <div class="col-6">
+                                <div style="background-color: #e9ecef; padding: 15px; border-radius: 5px;">
+                                    <p style="margin-bottom: 5px; color: #6c757d; font-size: 12px;">
+                                        <strong>N° DE RÉCLAMATION</strong>
+                                    </p>
+                                    <h2 style="color: #007bff; margin: 0; font-weight: bold;">
+                                        <span t-field="o.reclamation_id"/>
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="col-6 text-right">
+                                <div style="background-color: #e9ecef; padding: 15px; border-radius: 5px;">
+                                    <p style="margin-bottom: 5px; color: #6c757d; font-size: 12px;">
+                                        <strong>DATE DE RÉCEPTION</strong>
+                                    </p>
+                                    <h4 style="margin: 0; font-weight: bold;">
+                                        <span t-field="o.create_date" t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- ===== INFORMATIONS DU RÉCLAMANT ===== -->
+                        <div style="background-color: #f8f9fa; border-left: 4px solid #007bff; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
+                            <h4 style="color: #007bff; margin-bottom: 20px; font-weight: bold;">
+                                <i class="fa fa-user"/> INFORMATIONS DU RÉCLAMANT
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-6">
+                                    <!-- Type de réclamant -->
+                                    <p style="margin-bottom: 15px;">
+                                        <strong style="color: #495057;">Type de réclamant :</strong><br/>
+                                        <span t-if="o.type_reclamant == 'citoyen'" 
+                                              style="background-color: #6c757d; color: white; padding: 5px 15px; border-radius: 15px; font-size: 12px;">
+                                            <i class="fa fa-user"/> CITOYEN
+                                        </span>
+                                        <span t-if="o.type_reclamant == 'entreprise'" 
+                                              style="background-color: #17a2b8; color: white; padding: 5px 15px; border-radius: 15px; font-size: 12px;">
+                                            <i class="fa fa-building"/> ENTREPRISE
+                                        </span>
+                                    </p>
+                                    
+                                    <!-- Nom / Prénom -->
+                                    <p style="margin-bottom: 15px;" t-if="o.partner_id">
+                                        <strong style="color: #495057;">Nom / Prénom :</strong><br/>
+                                        <span style="font-size: 16px;"><t t-esc="o.partner_id.name"/></span>
+                                    </p>
+                                    
+                                    <!-- Raison sociale (si entreprise) -->
+                                    <p style="margin-bottom: 15px;" t-if="o.raison_sociale and o.type_reclamant == 'entreprise'">
+                                        <strong style="color: #495057;">Raison sociale :</strong><br/>
+                                        <span style="font-size: 16px;"><t t-esc="o.raison_sociale"/></span>
+                                    </p>
+                                    
+                                    <!-- Email -->
+                                    <p style="margin-bottom: 15px;" t-if="o.email_from">
+                                        <strong style="color: #495057;">Email :</strong><br/>
+                                        <span style="color: #007bff;"><t t-esc="o.email_from"/></span>
+                                    </p>
+                                </div>
+                                
+                                <div class="col-6">
+                                    <!-- Téléphone -->
+                                    <p style="margin-bottom: 15px;" t-if="o.phone">
+                                        <strong style="color: #495057;">Téléphone :</strong><br/>
+                                        <span style="font-size: 16px;"><t t-esc="o.phone"/></span>
+                                    </p>
+                                    
+                                    <!-- Agence -->
+                                    <p style="margin-bottom: 15px;" t-if="o.agence_id">
+                                        <strong style="color: #495057;">Agence :</strong><br/>
+                                        <span style="font-size: 16px;"><t t-esc="o.agence_id.name"/></span>
+                                    </p>
+                                    
+                                    <!-- Adresse complète -->
+                                    <div t-if="o.street or o.commune or o.wilaya">
+                                        <strong style="color: #495057;">Adresse :</strong><br/>
+                                        <span t-if="o.street">
+                                            <t t-esc="o.street"/><br/>
+                                        </span>
+                                        <span t-if="o.commune">
+                                            <t t-esc="o.commune"/>
+                                        </span>
+                                        <span t-if="o.wilaya">
+                                            , <t t-esc="o.wilaya"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- ===== OBJET DE LA RÉCLAMATION ===== -->
+                        <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 20px; margin-bottom: 20px; border-radius: 5px;">
+                            <h4 style="color: #856404; margin-bottom: 15px; font-weight: bold;">
+                                <i class="fa fa-exclamation-circle"/> OBJET DE LA RÉCLAMATION
+                            </h4>
+                            <p style="font-size: 16px; line-height: 1.6; margin: 0;">
+                                <t t-esc="o.name"/>
+                            </p>
+                            
+                            <!-- Description détaillée (si présente) -->
+                            <div t-if="o.description" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ffc107;">
+                                <strong style="color: #856404;">Description détaillée :</strong><br/>
+                                <p style="margin-top: 10px; font-size: 14px; line-height: 1.6;">
+                                    <t t-esc="o.description"/>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- ===== MESSAGE DE CONFIRMATION ===== -->
+                        <div style="background-color: #d4edda; border: 2px solid #28a745; padding: 20px; margin-bottom: 30px; border-radius: 5px;">
+                            <div class="row">
+                                <div class="col-2 text-center">
+                                    <i class="fa fa-check-circle" style="font-size: 48px; color: #28a745;"/>
+                                </div>
+                                <div class="col-10">
+                                    <h4 style="color: #155724; margin-bottom: 10px; font-weight: bold;">
+                                        Réclamation enregistrée avec succès
+                                    </h4>
+                                    <p style="color: #155724; margin: 0; font-size: 14px; line-height: 1.6;">
+                                        Votre réclamation a été enregistrée sous le numéro 
+                                        <strong><t t-esc="o.reclamation_id"/></strong>.
+                                        Nous vous tiendrons informé(e) de son traitement dans les plus brefs délais.
+                                        Notre équipe examinera votre demande avec attention.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- ===== NOTES IMPORTANTES ===== -->
+                        <div style="border: 1px dashed #6c757d; padding: 15px; margin-bottom: 30px; border-radius: 5px; background-color: #f8f9fa;">
+                            <h5 style="color: #495057; margin-bottom: 10px;">
+                                <i class="fa fa-info-circle"/> INFORMATIONS IMPORTANTES
+                            </h5>
+                            <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #6c757d; line-height: 1.8;">
+                                <li>Conservez ce document comme preuve de dépôt de votre réclamation</li>
+                                <li>Pour toute question concernant votre réclamation, veuillez mentionner le numéro 
+                                    <strong><t t-esc="o.reclamation_id"/></strong>
+                                </li>
+                                <li>Vous serez contacté(e) par notre service dans un délai de 48 heures ouvrables</li>
+                                <li>En cas d'urgence, contactez directement votre agence</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- ===== PIED DE PAGE ===== -->
+                        <div class="row" style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #dee2e6;">
+                            <div class="col-6">
+                                <p style="font-size: 11px; color: #6c757d; margin: 0;">
+                                    <strong>Document généré le :</strong><br/>
+                                    <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y à %H:%M')"/>
+                                </p>
+                            </div>
+                            <div class="col-6 text-right">
+                                <div style="border-top: 1px solid #000; width: 200px; margin-left: auto; padding-top: 5px;">
+                                    <p style="font-size: 11px; color: #6c757d; margin: 0;">
+                                        Signature et cachet de l'agence
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    
+</odoo>

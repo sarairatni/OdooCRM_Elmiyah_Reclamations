@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <template id="pv_reunion_document">
+        <t t-call="web.external_layout">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <div class="text-center">
+                        <h2>PROCÈS-VERBAL DE RÉUNION</h2>
+                        <h3><span t-field="o.name"/></h3>
+                    </div>
+                    
+                    <br/><br/>
+                    
+                    <table class="table table-sm">
+                        <tr>
+                            <td width="30%"><strong>Commission:</strong></td>
+                            <td><span t-field="o.commission_nom"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Responsable:</strong></td>
+                            <td><span t-field="o.commission_responsable"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Date de réunion:</strong></td>
+                            <td><span t-field="o.date_reunion" t-options="{'widget': 'datetime'}"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Réclamation N°:</strong></td>
+                            <td><span t-field="o.reclamation_numero"/></td>
+                        </tr>
+                    </table>
+                    
+                    <br/>
+                    
+                    <h4>Objet de la réclamation</h4>
+                    <p><span t-field="o.reclamation_objet"/></p>
+                    
+                    <h4>Réclamant</h4>
+                    <p><span t-field="o.reclamant_nom"/></p>
+                    
+                    <br/>
+                    
+                    <h4>Membres présents</h4>
+                    <ul>
+                        <t t-foreach="o.membres_presents_ids" t-as="membre">
+                            <li>
+                                <span t-field="membre.name"/> - 
+                                <span t-field="membre.job_id"/>
+                            </li>
+                        </t>
+                    </ul>
+                    
+                    <br/>
+                    
+                    <h4>Ordre du jour</h4>
+                    <div t-field="o.ordre_du_jour"/>
+                    
+                    <br/>
+                    
+                    <h4>Notes de réunion</h4>
+                    <div t-field="o.notes"/>
+                    
+                    <br/>
+                    
+                    <h4>Décisions</h4>
+                    <div t-field="o.decisions"/>
+                    
+                    <br/>
+                    
+                    <h4>Recommandations</h4>
+                    <div t-field="o.recommandations"/>
+                    
+                    <br/><br/>
+                    
+                    <div class="row">
+                        <div class="col-6">
+                            <p>
+                                <strong>Fait à:</strong> <span t-field="o.commission_id.agence_id.name"/><br/>
+                                <strong>Le:</strong> <span t-field="o.date_reunion" t-options="{'widget': 'date'}"/>
+                            </p>
+                        </div>
+                        <div class="col-6 text-right">
+                            <p>
+                                <strong>Le Responsable de la Commission</strong><br/>
+                                <span t-field="o.commission_responsable"/>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+    
+</odoo>

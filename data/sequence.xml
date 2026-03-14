@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+<!--  Séquence pour les numéros de réclamation  -->
+<record id="seq_almiyah_reclamation" model="ir.sequence">
+<field name="name">Séquence Réclamation AlMiyah</field>
+<field name="code">almiyah.reclamation</field>
+<field name="prefix">REC/%(year)s/</field>
+<field name="padding">5</field>
+<field name="number_increment">1</field>
+<field name="number_next">1</field>
+<field name="implementation">standard</field>
+</record>
+<!--  Séquence pour les PV de réunion  -->
+<record id="seq_almiyah_pv_reunion" model="ir.sequence">
+<field name="name">Séquence PV Réunion</field>
+<field name="code">almiyah.pv.reunion</field>
+<field name="prefix">PV/%(year)s/</field>
+<field name="padding">5</field>
+<field name="number_increment">1</field>
+<field name="number_next">1</field>
+<field name="implementation">standard</field>
+</record>
+</data>
+</odoo>

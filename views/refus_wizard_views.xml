@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_reclamation_refus_wizard_form" model="ir.ui.view">
+        <field name="name">reclamation.refus.wizard.form</field>
+        <field name="model">reclamation.refus.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Refuser la demande">
+                <group>
+                    <field name="reclamation_id" invisible="1"/>
+                    <field name="motif_refus" 
+                           placeholder="Expliquez pourquoi vous refusez cette demande de dédommagement/remboursement..."
+                           nolabel="1"/>
+                </group>
+                <footer>
+                    <button string="Confirmer le refus" 
+                            type="object" 
+                            name="action_confirmer_refus" 
+                            class="btn-danger"/>
+                    <button string="Annuler" 
+                            class="btn-secondary" 
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
